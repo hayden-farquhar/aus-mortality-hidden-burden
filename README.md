@@ -147,7 +147,13 @@ Text-format summaries of confirmatory and exploratory analyses.
 
 ## License
 
-This work is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). You are free to share and adapt this material with appropriate attribution.
+This repository contains material under three licences:
+
+- **Code** (`scripts/` and all other source files): [MIT License](LICENSE).
+- **Derived data** (`data/`, `results/`): [CC BY 4.0](LICENSE-DATA).
+- **Figures** (`figures/`): [CC BY-NC-ND 4.0](LICENSE-FIGURES). Versions of some of these figures appear in the article accepted for publication in *Discover Public Health*, which is published under CC BY-NC-ND 4.0.
+
+These terms apply from release v1.1.1. Earlier releases (v1.0.0, v1.1.0) were distributed under the terms stated at the time.
 
 ## Citation
 

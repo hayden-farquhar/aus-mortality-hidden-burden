@@ -1,6 +1,6 @@
 {
   "title": "The Hidden Burden of Mortality Across ICD-10 Conditions in Australia: Multiple Cause of Death Analysis Code and Derived Data",
-  "description": "Analysis code and derived datasets for a cross-sectional multiple cause of death analysis quantifying the hidden burden of mortality across all ICD-10 three-character conditions in Australia, using the crude multiple-to-underlying ratio. Accompanies the manuscript submitted to Discover Public Health and the medRxiv preprint. Pre-registered on the Open Science Framework.",
+  "description": "Analysis code and derived datasets for a cross-sectional multiple cause of death analysis quantifying the hidden burden of mortality across all ICD-10 three-character conditions in Australia, using the crude multiple-to-underlying ratio. Accompanies the article accepted for publication in Discover Public Health and the medRxiv preprint. Pre-registered on the Open Science Framework. Licensing: code MIT; derived data (data/, results/) CC BY 4.0; figures (figures/) CC BY-NC-ND 4.0. See LICENSE, LICENSE-DATA and LICENSE-FIGURES.",
   "upload_type": "software",
   "access_right": "open",
   "license": "MIT",
