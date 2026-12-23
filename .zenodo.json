@@ -1,6 +1,6 @@
 {
   "title": "The Hidden Burden of Mortality Across ICD-10 Conditions in Australia: Multiple Cause of Death Analysis Code and Derived Data",
-  "description": "Analysis code and derived datasets for a cross-sectional multiple cause of death analysis quantifying the hidden burden of mortality across all ICD-10 three-character conditions in Australia, using the crude multiple-to-underlying ratio. Accompanies the article accepted for publication in Discover Public Health and the medRxiv preprint. Pre-registered on the Open Science Framework. Licensing: code MIT; derived data (data/, results/) CC BY 4.0; figures (figures/) CC BY-NC-ND 4.0. See LICENSE, LICENSE-DATA and LICENSE-FIGURES.",
+  "description": "Analysis code and derived datasets for a cross-sectional multiple cause of death analysis quantifying the hidden burden of mortality across all ICD-10 three-character conditions in Australia, using the crude multiple-to-underlying ratio. Accompanies the article published in Discover Public Health (doi:10.1186/s12982-026-02909-8) and the medRxiv preprint. Version 1.2.0 corrects the data year from 2023 to 2024 (ABS Causes of Death, Australia, 2024) and adds the ratio band counts as a script output; no count, ratio or test result changes. Independent reproducibility review and identification of the data-year and Section 3.7 bin-count discrepancies: Dr. Pulkit Singhal (Auggie Health Inc.). Pre-registered on the Open Science Framework. Licensing: code MIT; derived data (data/, results/) CC BY 4.0; figures (figures/) CC BY-NC-ND 4.0. See LICENSE, LICENSE-DATA and LICENSE-FIGURES.",
   "upload_type": "software",
   "access_right": "open",
   "license": "MIT",
@@ -22,6 +22,12 @@
     "reproducible research"
   ],
   "related_identifiers": [
+    {
+      "relation": "isSupplementTo",
+      "identifier": "10.1186/s12982-026-02909-8",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
     {
       "relation": "isSupplementTo",
       "identifier": "10.64898/2026.02.07.26345820",

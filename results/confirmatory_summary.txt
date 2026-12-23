@@ -3,7 +3,7 @@ CONFIRMATORY ANALYSIS SUMMARY
 Pre-Registered Hypotheses: Holm-Bonferroni Corrected Results
 ============================================================
 
-Date: 2026-06-25 23:51 
+Date: 2026-12-24 10:10 
 Pre-registration: OSF https://doi.org/10.17605/OSF.IO/K46RN
 Family-wise alpha = 0.05
 Correction method: Holm-Bonferroni (sequential); Benjamini-Hochberg FDR reported as sensitivity
@@ -62,7 +62,7 @@ NOTES
    interpreted, but descriptive patterns are reported.
 
 2. Pre-registered design assumed n=17 year-level MUR pairs.
-   Actual data: single-year cross-sectional MUR (Cube 10, 2023).
+   Actual data: single-year cross-sectional MUR (Cube 10, 2024).
    Adapted to use sub-conditions as paired observations.
    Reduced sample sizes limit statistical power.
 

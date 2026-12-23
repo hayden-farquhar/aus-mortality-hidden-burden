@@ -3,7 +3,7 @@ TEMPORAL TRENDS IN HIGH-MUR CONDITIONS
 Exploratory Analysis E-HM3
 ============================================================
 
-Date: 2026-02-06 08:06
+Date: 2026-12-24 10:10
 Conditions analysed: 15
 Year range: 2014-2024
 
@@ -45,7 +45,7 @@ any increase in underlying cause deaths.
 
 NOTES:
 
-1. MUR data: ABS Cube 10 (2023, multiple causes of death).
+1. MUR data: ABS Cube 10 (2024, multiple causes of death).
 2. Temporal data: ABS Cube 14 (year of occurrence, underlying cause
    only, 2014-2024). Death counts are raw (not age-standardised).
 3. Conditions selected: top 15 by MUR with >= 50 underlying deaths

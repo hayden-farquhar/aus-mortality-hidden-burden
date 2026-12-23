@@ -3,18 +3,18 @@ CONFIRMATORY HYPOTHESIS 3: Mental Health Sex-Differentiated
 Hidden Burden -- Full Results
 ============================================================
 
-Date: 2026-02-07 07:16 
+Date: 2026-12-24 10:10 
 Pre-registration: OSF [insert DOI]
 
 DEVIATION FROM PRE-REGISTRATION:
   Pre-registered test: Paired Wilcoxon across n=17 years (2006-2022)
   Actual test: Paired Wilcoxon across n= 8  block-level sub-conditions
   Reason: ABS Cube 10 (multiple causes) contains only single-year
-  data (2023). Historical multi-year MUR extraction not possible
+  data (2024). Historical multi-year MUR extraction not possible
   from the 2024 data release.
 
 AGGREGATE RESULT (DESCRIPTIVE):
-  Mental & behavioural disorders (F00-F99) MUR, 2023:
+  Mental & behavioural disorders (F00-F99) MUR, 2024:
     Male:    4.9
     Female:  3.0
     Ratio:   1.62 (male MUR is 62% higher)

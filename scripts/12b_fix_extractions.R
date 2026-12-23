@@ -51,7 +51,7 @@ if (file.exists(h1_file)) {
       mur_male   = multiple_male / underlying_male,
       mur_female = multiple_female / underlying_female,
       mur_persons = multiple_persons / underlying_persons,
-      data_year  = 2023  # ABS 2024 release covers deaths registered in 2023
+      data_year  = 2024  # Causes of Death, Australia, 2024: deaths registered in 2024
     )
   
   # Also compute MUR for each sub-condition
@@ -61,7 +61,7 @@ if (file.exists(h1_file)) {
       mur_male   = ifelse(underlying_male > 0, multiple_male / underlying_male, NA),
       mur_female = ifelse(underlying_female > 0, multiple_female / underlying_female, NA),
       mur_persons = ifelse(underlying_persons > 0, multiple_persons / underlying_persons, NA),
-      data_year  = 2023
+      data_year  = 2024
     )
   
   # Save structured output
@@ -127,7 +127,7 @@ if (file.exists(h3_file)) {
       mur_male   = multiple_male / underlying_male,
       mur_female = multiple_female / underlying_female,
       mur_persons = multiple_persons / underlying_persons,
-      data_year  = 2023
+      data_year  = 2024
     )
   
   # Sub-group MURs (F00-F09, F10-F19, F20-F29, F30-F39, F40-F48, etc.)
@@ -139,7 +139,7 @@ if (file.exists(h3_file)) {
       mur_persons = ifelse(underlying_persons > 0, multiple_persons / underlying_persons, NA),
       icd_range  = str_extract(cause, "F\\d{2}-F\\d{2}"),
       condition_group = str_extract(cause, "^[^(]+"),
-      data_year  = 2023
+      data_year  = 2024
     )
   
   # Full detail (all F-codes)
@@ -150,7 +150,7 @@ if (file.exists(h3_file)) {
       mur_female = ifelse(underlying_female > 0, multiple_female / underlying_female, NA),
       mur_persons = ifelse(underlying_persons > 0, multiple_persons / underlying_persons, NA),
       icd_code   = str_extract(cause, "F\\d{2}(-F\\d{2})?"),
-      data_year  = 2023
+      data_year  = 2024
     )
   
   write_csv(h3_detail, file.path(OUTPUT_DIR, "confirmatory", "confirmatory_h3_data.csv"))
@@ -350,7 +350,7 @@ cat("            e.g., 'Hypertension has a higher MUR than cardiovascular\n")
 cat("            diseases overall' or 'Mental health MUR varies by sex'\n\n")
 cat("  Option C: Use Cube 14 (year of occurrence) which may have multi-year\n")
 cat("            data, though it tracks underlying cause only.\n\n")
-cat("Current data allows: MUR by sex for a single year (2023 deaths).\n")
+cat("Current data allows: MUR by sex for a single year (2024 deaths).\n")
 cat("This is still valuable for a cross-sectional analysis.\n\n")
 
 cat("============================================================\n")

@@ -10,7 +10,7 @@ library(tidyverse)
 dir.create("outputs/figures", showWarnings = FALSE)
 
 # --- Data: selected conditions spanning the full ratio range ---
-# Values from our analysis (ABS Cube 10, 2023)
+# Values from our analysis (ABS Cube 10, 2024)
 
 fig_data <- tibble(
   condition = c(
@@ -27,7 +27,7 @@ fig_data <- tibble(
 )
 
 # For hypertension (I10), compute from ratio and known underlying
-# Underlying = 833 (Cube 14) but Cube 10 (2023) figure is the basis for ratio 27.7
+# Underlying = 833 (Cube 14) but Cube 10 (2024) figure is the basis for ratio 27.7
 # Reverse-engineer: if ratio = 27.7 and we know it from Cube 10, use the ratio
 fig_data <- fig_data %>%
   mutate(
@@ -106,7 +106,7 @@ p <- ggplot(fig_long, aes(x = condition, y = pct, fill = type)) +
     subtitle = "Proportion of death certificate mentions visible to standard mortality statistics",
     x = NULL,
     y = "Percentage of death certificate mentions",
-    caption = "Data: ABS Causes of Death 2023 (Cube 10). Each bar represents 100% of death certificate\nmentions for that condition. Blue = counted in underlying cause statistics; red = hidden."
+    caption = "Data: ABS Causes of Death 2024 (Cube 10). Each bar represents 100% of death certificate\nmentions for that condition. Blue = counted in underlying cause statistics; red = hidden."
   ) +
   theme_minimal(base_size = 12) +
   theme(

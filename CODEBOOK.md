@@ -10,7 +10,7 @@ All CSV files use UTF-8 encoding with comma delimiters and standard R/tidyverse 
 ## Top-Level Data (`data/`)
 
 ### deaths_underlying_vs_multiple.csv
-Core multiple-to-underlying ratio table for all ICD-10 conditions, 2023.
+Core multiple-to-underlying ratio table for all ICD-10 conditions, 2024.
 
 | Column | Type | Description |
 |--------|------|-------------|
@@ -214,7 +214,7 @@ Geographic CV for specific ICD-10 conditions (sub-chapter level).
 ## Confirmatory Data (`data/confirmatory/`)
 
 ### confirmatory_h1_data.csv
-H1 input data: Hypertension and related cardiovascular ratio by sex (2023 cross-section).
+H1 input data: Hypertension and related cardiovascular ratio by sex (2024 cross-section).
 
 | Column | Type | Description |
 |--------|------|-------------|
@@ -230,7 +230,7 @@ H1 input data: Hypertension and related cardiovascular ratio by sex (2023 cross-
 | mur_male | numeric | Computed male ratio |
 | mur_female | numeric | Computed female ratio |
 | mur_persons | numeric | Computed persons ratio |
-| data_year | integer | Data year (2023) |
+| data_year | integer | Data year (2024) |
 
 ### confirmatory_h1a_cv_mur.csv
 Full cardiovascular chapter ratio comparison data for H1 context.
@@ -278,7 +278,7 @@ H2 input data: Geographic CVs with avoidability classification.
 | avoidable_group | character | Specific avoidable death category |
 
 ### confirmatory_h3_data.csv
-H3 input data: Mental health ratio by sex (2023 cross-section).
+H3 input data: Mental health ratio by sex (2024 cross-section).
 
 | Column | Type | Description |
 |--------|------|-------------|
@@ -290,7 +290,7 @@ H3 input data: Mental health ratio by sex (2023 cross-section).
 | mur_female | numeric | Female ratio |
 | mur_persons | numeric | Persons ratio |
 | icd_code | character | ICD-10 code |
-| data_year | integer | Data year (2023) |
+| data_year | integer | Data year (2024) |
 
 ### confirmatory_h3c_temporal.csv
 H3 temporal data: Mental health underlying deaths 2014-2024 with population-adjusted rates.
@@ -357,7 +357,7 @@ Combined Holm-Bonferroni correction results across all hypothesis tests.
 ## Exploratory Data (`data/exploratory/`)
 
 ### cube10_full_mur_table.csv
-Complete ratio table for all 663+ ICD-10 conditions from ABS Cube 10 (2023).
+Complete ratio table for all 663+ ICD-10 conditions from ABS Cube 10 (2024).
 
 | Column | Type | Description |
 |--------|------|-------------|
@@ -374,6 +374,15 @@ Complete ratio table for all 663+ ICD-10 conditions from ABS Cube 10 (2023).
 | mur_male | numeric | Male ratio |
 | mur_female | numeric | Female ratio |
 | mur_persons | numeric | Persons ratio |
+
+### mur_ratio_bands.csv
+Number of ranked conditions in each ratio band, produced by `17_mur_ranking_table.R`. Bands use the unrounded ratio (multiple / underlying), not the one-decimal `mur_persons` column.
+
+| Column | Type | Description |
+|--------|------|-------------|
+| band | character | Ratio band ("> 10", "2.0 to 10", "< 2.0") |
+| n_conditions | integer | Number of conditions in the band |
+| pct_conditions | numeric | Percentage of all ranked conditions |
 
 ### cube14_temporal_all_causes.csv
 Temporal underlying cause death counts by year (2014-2024) from ABS Cube 14.
@@ -488,6 +497,6 @@ Complete ranking of all conditions by ratio.
 - Ratio = Multiple cause mentions / Underlying cause deaths. A ratio of 1.0 means the condition is only ever the underlying cause.
 - ASR = Age-standardised rate per 100,000 population (2001 Australian Standard Population).
 - CV = Coefficient of variation (SD/mean * 100), measuring relative geographic dispersion.
-- Data year is 2023 for cross-sectional analyses (ABS Cube 10, released 2024).
+- Data year is 2024 for cross-sectional analyses (ABS Causes of Death, Australia, 2024, Cube 10, released 14 November 2025). Releases before v1.2.0 labelled these data 2023 in error.
 - Temporal data spans 2014-2024 (ABS Cube 14, year of occurrence).
 - Hospital data covers financial years 2017-18 to 2023-24 (AIHW).

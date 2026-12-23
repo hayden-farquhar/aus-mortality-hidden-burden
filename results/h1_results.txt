@@ -3,18 +3,18 @@ CONFIRMATORY HYPOTHESIS 1: Hypertension Sex-Differentiated
 Hidden Burden — Full Results
 ============================================================
 
-Date: 2026-02-07 07:16 
+Date: 2026-12-24 10:10 
 Pre-registration: OSF [insert DOI]
 
 DEVIATION FROM PRE-REGISTRATION:
   Pre-registered test: Paired Wilcoxon across n=17 years (2006-2022)
   Actual test: Paired Wilcoxon across n= 4  hypertension sub-conditions (I10-I13)
   Reason: ABS Cube 10 (multiple causes) contains only single-year
-  data (2023). Historical multi-year MUR extraction not possible
+  data (2024). Historical multi-year MUR extraction not possible
   from the 2024 data release.
 
 AGGREGATE RESULT (DESCRIPTIVE):
-  Hypertensive diseases (I10-I15) MUR, 2023:
+  Hypertensive diseases (I10-I15) MUR, 2024:
     Male:    11.1
     Female:  8.3
     Ratio:   1.34 (male MUR is 34% higher)

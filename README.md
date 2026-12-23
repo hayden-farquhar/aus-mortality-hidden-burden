@@ -14,10 +14,17 @@ This repository contains the analysis code, derived data, and results for a seco
 
 A ratio of 1.0 means a condition is only ever the underlying cause (e.g., intentional self-harm). A ratio of 27.7 (hypertension) means the condition appears nearly 28 times more often as *any* cause than as the *underlying* cause, revealing a massive hidden burden invisible to standard mortality statistics.
 
+**Article:** [Discover Public Health 23:1609](https://doi.org/10.1186/s12982-026-02909-8)
 **Preprint:** [medRxiv](https://doi.org/10.64898/2026.02.07.26345820)
 **Pre-registration:** [OSF](https://doi.org/10.17605/OSF.IO/K46RN)
 **Ethics:** Not required (publicly available aggregated data, no individual-level records).
 **Code:** https://github.com/hayden-farquhar/aus-mortality-hidden-burden
+
+## Correction Notice (v1.2.0)
+
+The mortality data analysed here are deaths registered in 2024 (ABS Causes of Death, Australia, 2024; N = 187,268). Releases up to v1.1.1, the published article and the preprint label them as 2023. Two of the three ratio band counts in Section 3.7 of the article are also wrong. No other count, ratio, confidence interval or test result changes. A correction has been requested from the journal. See [CHANGELOG.md](CHANGELOG.md).
+
+Independent reproducibility review and identification of the data-year and Section 3.7 bin-count discrepancies: Dr. Pulkit Singhal (Auggie Health Inc.).
 
 ## Pre-Registered Hypotheses
 
@@ -35,7 +42,7 @@ Raw data are **not included** in this repository as they are publicly available 
 
 | Source | Description | URL |
 |--------|------------|-----|
-| ABS Causes of Death | Cubes 01-15 (underlying, multiple, state, temporal) | https://www.abs.gov.au/statistics/health/causes-death/causes-death-australia |
+| ABS Causes of Death, Australia, 2024 (released 14 November 2025) | Cubes 01-15 (underlying, multiple, state, temporal) | https://www.abs.gov.au/statistics/health/causes-death/causes-death-australia/2024 |
 | AIHW Hospital Procedures | Admitted patient procedure data cubes (2017-18 to 2023-24) | https://www.aihw.gov.au/reports-data/myhospitals/sectors/admitted-patients |
 | AIHW Hospital Diagnoses | Principal diagnosis data cubes (2017-18 to 2023-24) | https://www.aihw.gov.au/reports-data/myhospitals/sectors/admitted-patients |
 | AIHW Avoidable Deaths | NHA indicator 16 classification and state tables | https://www.aihw.gov.au/reports/life-expectancy-deaths/deaths-in-australia |
@@ -135,7 +142,7 @@ Complete ratio rankings, temporal trends, PBS prescribing linkage, and hospital-
 Text-format summaries of confirmatory and exploratory analyses.
 
 ### `figures/` — All Figures
-31 publication-quality PNG figures covering exploratory, confirmatory, and supplementary analyses.
+35 PNG figures covering exploratory, confirmatory, and supplementary analyses.
 
 ## Key Findings
 
@@ -151,10 +158,12 @@ This repository contains material under three licences:
 
 - **Code** (`scripts/` and all other source files): [MIT License](LICENSE).
 - **Derived data** (`data/`, `results/`): [CC BY 4.0](LICENSE-DATA).
-- **Figures** (`figures/`): [CC BY-NC-ND 4.0](LICENSE-FIGURES). Versions of some of these figures appear in the article accepted for publication in *Discover Public Health*, which is published under CC BY-NC-ND 4.0.
+- **Figures** (`figures/`): [CC BY-NC-ND 4.0](LICENSE-FIGURES). Versions of some of these figures appear in the article published in *Discover Public Health*, which is available under CC BY-NC-ND 4.0.
 
 These terms apply from release v1.1.1. Earlier releases (v1.0.0, v1.1.0) were distributed under the terms stated at the time.
 
 ## Citation
 
-Farquhar, H. (2026). The Hidden Burden of Disease: A Multiple Cause of Death Analysis of Australian Mortality and Hospital Data. medRxiv preprint. https://doi.org/10.64898/2026.02.07.26345820. Code and data available at https://github.com/hayden-farquhar/aus-mortality-hidden-burden
+Farquhar, H. (2026). Underlying cause statistics capture less than a third of recorded mortality burden across all ICD-10 conditions in Australia. *Discover Public Health*, 23(1), 1609. https://doi.org/10.1186/s12982-026-02909-8
+
+Code and data: https://doi.org/10.5281/zenodo.20868770 (all versions).

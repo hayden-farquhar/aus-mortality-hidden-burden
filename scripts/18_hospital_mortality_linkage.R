@@ -267,7 +267,7 @@ if (cor_proc_mur$p.value < 0.05) {
 }
 
 cat("NOTES:\n\n")
-cat("1. MUR data from ABS Cube 10 (2023, multiple causes of death).\n")
+cat("1. MUR data from ABS Cube 10 (2024, multiple causes of death).\n")
 cat("2. Hospital separations from AIHW hospital statistics (2022-23).\n")
 cat("3. Analysis is ecological (domain-level), not individual-level.\n")
 cat("4. Small n limits statistical power. Results are exploratory.\n")
@@ -359,7 +359,7 @@ p_c <- ggplot(analysis_data, aes(x = proc_seps, y = underlying_deaths)) +
 p_combined <- (p_a | p_b) / p_c +
   plot_annotation(
     title = "Hospital Activity vs Mortality Hidden Burden by Clinical Domain",
-    caption = "Source: AIHW hospital statistics (2022-23), ABS Causes of Death 2023 (Cube 10)",
+    caption = "Source: AIHW hospital statistics (2022-23), ABS Causes of Death 2024 (Cube 10)",
     theme = theme(
       plot.title = element_text(face = "bold", size = 16),
       plot.caption = element_text(size = 10, colour = "grey50")

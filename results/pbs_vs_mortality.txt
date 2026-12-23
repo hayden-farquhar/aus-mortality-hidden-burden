@@ -3,7 +3,7 @@ PBS PRESCRIBING vs HYPERTENSION MORTALITY
 Exploratory Analysis E-HM2
 ============================================================
 
-Date: 2026-02-06 08:06
+Date: 2026-12-24 10:10
 Overlap years: 2015-2024 (10 years)
 
 TEMPORAL TRENDS:
@@ -31,7 +31,7 @@ CORRELATION RESULTS:
 
 INTERPRETATION:
 
-Hypertension (I10-I15) has a MUR of ~8 in 2023 data, meaning
+Hypertension (I10-I15) has a MUR of ~8 in 2024 data, meaning
 hypertension is mentioned on death certificates ~8 times more
 often as a contributing cause than as the underlying cause.
 

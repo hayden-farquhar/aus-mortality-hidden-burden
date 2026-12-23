@@ -318,7 +318,7 @@ for (i in seq_len(nrow(results_df))) {
 }
 
 cat("\nINTERPRETATION:\n\n")
-cat("Hypertension (I10-I15) has a MUR of ~8 in 2023 data, meaning\n")
+cat("Hypertension (I10-I15) has a MUR of ~8 in 2024 data, meaning\n")
 cat("hypertension is mentioned on death certificates ~8 times more\n")
 cat("often as a contributing cause than as the underlying cause.\n\n")
 cat("Despite increasing prescribing of antihypertensive medications,\n")

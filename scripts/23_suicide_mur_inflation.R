@@ -50,7 +50,7 @@ mur_data <- read_csv("outputs/exploratory/cube10_full_mur_table.csv",
 # EXTRACT KEY DATA
 # ============================================================================
 
-cat("A. KEY DATA FROM ABS CUBE 10 (2023)\n")
+cat("A. KEY DATA FROM ABS CUBE 10 (2024)\n")
 cat("------------------------------------------------------------\n\n")
 
 # Suicide deaths (underlying cause)
@@ -244,7 +244,7 @@ cat("registered finding that substance disorders did NOT drive the sex diff.\n")
 # ============================================================================
 # Sections C-E remove exactly ONE F-code mention per suicide certificate that
 # mentions a psychiatric condition. Because intentional self-harm deaths
-# (X60-X84) carry ~6.6 conditions each on average (ABS Causes of Death 2023,
+# (X60-X84) carry ~6.6 conditions each on average (ABS Causes of Death 2024,
 # Table 10.1), such a certificate may list MORE than one F-code. The single-
 # mention counterfactual is therefore a LOWER bound on suicide's contribution,
 # and the "100% mention" row is NOT a true maximum. Here we vary both the

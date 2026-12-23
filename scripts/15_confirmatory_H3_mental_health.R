@@ -23,7 +23,7 @@
 #   Actual: Paired Wilcoxon across sub-conditions within F00-F99
 #   (n=8 ICD-10 block-level pairs with valid male+female MUR).
 #   Reason: ABS Cube 10 (multiple causes) contains only single-year
-#   data (2023). Historical multi-year MUR not available from the
+#   data (2024). Historical multi-year MUR not available from the
 #   2024 data release.
 #   Temporal trend uses crude death rates from Cube 14 (underlying
 #   cause only, not MUR).
@@ -62,7 +62,7 @@ dir.create("outputs/figures", showWarnings = FALSE, recursive = TRUE)
 # Load data
 # ============================================================================
 
-# --- Cross-sectional MUR data (Cube 10, 2023) ---
+# --- Cross-sectional MUR data (Cube 10, 2024) ---
 mur_file <- "outputs/confirmatory/confirmatory_h3_data.csv"
 if (!file.exists(mur_file)) {
   stop("ERROR: ", mur_file, " not found. Run Scripts 12/12b first.")
@@ -421,14 +421,14 @@ p14a <- ggplot(h3_plot_a) +
                     name = NULL) +
   coord_flip() +
   labs(
-    title = "H3a: Mental Health MUR by Sex (2023)",
+    title = "H3a: Mental Health MUR by Sex (2024)",
     subtitle = paste0("Wilcoxon p = ", format(h3a_pvalue, digits = 3),
                       "; Sign test p = ", format(sign_test$p.value, digits = 3),
                       "\nMean diff = ", round(boot_result$t0, 1),
                       " [", round(ci_lower, 1), ", ", round(ci_upper, 1), "]"),
     x = NULL,
     y = "Multiple-to-Underlying Cause Ratio",
-    caption = "Data: ABS Causes of Death 2023, Cube 10 Table 10.2"
+    caption = "Data: ABS Causes of Death 2024, Cube 10 Table 10.2"
   ) +
   theme_minimal(base_size = 11) +
   theme(
@@ -456,7 +456,7 @@ if (!is.null(h3c_temporal)) {
                         " (year vs M/F rate ratio)"),
       x = "Year of occurrence",
       y = "Crude death rate per 100,000",
-      caption = paste0("Data: ABS Causes of Death 2023, Cube 14 (year of occurrence)\n",
+      caption = paste0("Data: ABS Causes of Death 2024, Cube 14 (year of occurrence)\n",
                        "Note: Underlying cause only (not the ratio). 2023-2024 subject to revision.")
     ) +
     theme_minimal(base_size = 11) +
@@ -616,12 +616,12 @@ cat("  Pre-registered test: Paired Wilcoxon across n=17 years (2006-2022)\n")
 cat("  Actual test: Paired Wilcoxon across n=", n_pairs,
     " block-level sub-conditions\n")
 cat("  Reason: ABS Cube 10 (multiple causes) contains only single-year\n")
-cat("  data (2023). Historical multi-year MUR extraction not possible\n")
+cat("  data (2024). Historical multi-year MUR extraction not possible\n")
 cat("  from the 2024 data release.\n\n")
 
 cat("AGGREGATE RESULT (DESCRIPTIVE):\n")
 if (nrow(h3_aggregate) > 0) {
-  cat(sprintf("  Mental & behavioural disorders (F00-F99) MUR, 2023:\n"))
+  cat(sprintf("  Mental & behavioural disorders (F00-F99) MUR, 2024:\n"))
   cat(sprintf("    Male:    %.1f\n", h3_aggregate$mur_male))
   cat(sprintf("    Female:  %.1f\n", h3_aggregate$mur_female))
   cat(sprintf("    Ratio:   %.2f (male MUR is %.0f%% higher)\n",

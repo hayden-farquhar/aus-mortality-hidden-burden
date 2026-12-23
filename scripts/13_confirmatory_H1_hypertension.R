@@ -9,7 +9,7 @@
 #   The pre-registration specified a paired Wilcoxon test across 17 years
 #   (2006-2022) of year-level MUR data. However, the ABS 2024 release of
 #   Cube 10 (Multiple Causes of Death) contains data for a SINGLE YEAR only
-#   (2023 deaths). Historical Cube 10 releases are not publicly archived
+#   (2024 deaths). Historical Cube 10 releases are not publicly archived
 #   in a format that allows multi-year extraction.
 #
 #   Adaptation: We use two complementary approaches:
@@ -33,7 +33,7 @@
 #   sex gap widening. n = 11 years.
 #
 # INPUTS:
-#   outputs/confirmatory/confirmatory_h1_data.csv     — MUR by sex (2023)
+#   outputs/confirmatory/confirmatory_h1_data.csv     — MUR by sex (2024)
 #   outputs/confirmatory/confirmatory_h1a_cv_mur.csv  — Full CV MUR comparison
 #   outputs/confirmatory/confirmatory_h1c_temporal.csv — Temporal crude rates
 #
@@ -370,14 +370,14 @@ p12a <- ggplot(plot_data_a, aes(x = reorder(short_name, -mur), y = mur, fill = s
   geom_col(position = "dodge", width = 0.7) +
   scale_fill_manual(values = c("Male" = "#2166ac", "Female" = "#b2182b"), name = NULL) +
   labs(
-    title = "H1a: Hypertension MUR by Sex (2023)",
+    title = "H1a: Hypertension MUR by Sex (2024)",
     subtitle = paste0("Wilcoxon p = ", format(h1a_pvalue, digits = 3),
                       "; Sign test p = ", format(sign_test$p.value, digits = 3),
                       "\nMean diff = ", round(boot_result$t0, 1),
                       " [", round(ci_lower, 1), ", ", round(ci_upper, 1), "]"),
     x = NULL,
     y = "Multiple-to-Underlying Cause Ratio",
-    caption = "Data: ABS Causes of Death 2023, Cube 10 Table 10.2"
+    caption = "Data: ABS Causes of Death 2024, Cube 10 Table 10.2"
   ) +
   theme_minimal(base_size = 12) +
   theme(
@@ -404,7 +404,7 @@ if (!is.null(h1c) && !is.null(h1b_cor)) {
                         " (year vs M/F rate ratio)"),
       x = "Year of occurrence",
       y = "Crude death rate per 100,000",
-      caption = "Data: ABS Causes of Death 2023, Cube 14 (year of occurrence)\nNote: Underlying cause only (not the ratio). 2023-2024 subject to revision."
+      caption = "Data: ABS Causes of Death 2024, Cube 14 (year of occurrence)\nNote: Underlying cause only (not the ratio). 2023-2024 subject to revision."
     ) +
     theme_minimal(base_size = 12) +
     theme(
@@ -537,12 +537,12 @@ cat("  Pre-registered test: Paired Wilcoxon across n=17 years (2006-2022)\n")
 cat("  Actual test: Paired Wilcoxon across n=", n_pairs,
     " hypertension sub-conditions (I10-I13)\n")
 cat("  Reason: ABS Cube 10 (multiple causes) contains only single-year\n")
-cat("  data (2023). Historical multi-year MUR extraction not possible\n")
+cat("  data (2024). Historical multi-year MUR extraction not possible\n")
 cat("  from the 2024 data release.\n\n")
 
 cat("AGGREGATE RESULT (DESCRIPTIVE):\n")
 if (nrow(h1_aggregate) > 0) {
-  cat(sprintf("  Hypertensive diseases (I10-I15) MUR, 2023:\n"))
+  cat(sprintf("  Hypertensive diseases (I10-I15) MUR, 2024:\n"))
   cat(sprintf("    Male:    %.1f\n", h1_aggregate$mur_male[1]))
   cat(sprintf("    Female:  %.1f\n", h1_aggregate$mur_female[1]))
   cat(sprintf("    Ratio:   %.2f (male MUR is %.0f%% higher)\n",

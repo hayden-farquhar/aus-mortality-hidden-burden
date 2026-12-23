@@ -31,7 +31,7 @@ chapters <- read_csv("outputs/exploratory/cube10_chapter_mur_summary.csv",
   arrange(desc(mur_persons))
 
 any_unstable <- any(chapters$unstable)
-cap <- paste0("Source: ABS Causes of Death 2023, Data Cube 10. ",
+cap <- paste0("Source: ABS Causes of Death 2024, Data Cube 10. ",
               "Ratio = total certificate mentions / underlying cause deaths, persons.",
               if (any_unstable) "\n* Chapter based on fewer than 20 underlying cause deaths; ratio unstable." else "")
 
@@ -41,7 +41,7 @@ p <- ggplot(chapters, aes(x = reorder(chapter_label, mur_persons), y = mur_perso
   coord_flip() +
   labs(
     title = "Multiple-to-Underlying Ratio by ICD-10 Chapter",
-    subtitle = "How many times more often a chapter's conditions appear on death certificates\nthan they are selected as the underlying cause, Australia 2023",
+    subtitle = "How many times more often a chapter's conditions appear on death certificates\nthan they are selected as the underlying cause, Australia 2024",
     x = NULL,
     y = "Multiple-to-Underlying Cause Ratio (persons)",
     caption = cap

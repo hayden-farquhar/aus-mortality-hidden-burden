@@ -204,6 +204,20 @@ bottom10 <- mur_ranking %>% tail(10)
 # Conditions where MUR > 10 (very large hidden burden)
 very_high <- mur_ranking %>% filter(mur_persons > 10)
 
+# Ratio band counts reported in the article (Section 3.7) and the Table S1 note.
+# Bands use the unrounded ratio, because mur_persons is stored to one decimal
+# place and rounding moves conditions across the 2.0 boundary.
+exact_ratio <- mur_ranking$multiple_persons / mur_ranking$underlying_persons
+ratio_bands <- tibble(
+  band = c("> 10", "2.0 to 10", "< 2.0"),
+  n_conditions = c(sum(exact_ratio > 10),
+                   sum(exact_ratio >= 2 & exact_ratio <= 10),
+                   sum(exact_ratio < 2))
+) %>%
+  mutate(pct_conditions = round(100 * n_conditions / nrow(mur_ranking), 1))
+stopifnot(sum(ratio_bands$n_conditions) == nrow(mur_ranking))
+write_csv(ratio_bands, "outputs/exploratory/mur_ratio_bands.csv")
+
 # Sex-stratified: conditions where male MUR >> female (or vice versa)
 sex_divergent <- mur_ranking %>%
   filter(!is.na(sex_ratio), is.finite(sex_ratio)) %>%
@@ -223,6 +237,11 @@ cat(sprintf("Date: %s\n", format(Sys.time(), "%Y-%m-%d %H:%M")))
 cat(sprintf("Total rankable conditions: %d\n", nrow(mur_ranking)))
 cat(sprintf("Minimum underlying deaths threshold: %d\n", MIN_DEATHS))
 cat(sprintf("Conditions with MUR > 10: %d\n", nrow(very_high)))
+cat("Conditions by ratio band (unrounded ratio):\n")
+for (i in seq_len(nrow(ratio_bands))) {
+  cat(sprintf("  %-10s %d (%.1f%%)\n", ratio_bands$band[i],
+              ratio_bands$n_conditions[i], ratio_bands$pct_conditions[i]))
+}
 cat(sprintf("Median MUR (all conditions): %.1f\n", median(mur_ranking$mur_persons)))
 cat(sprintf("Mean MUR (all conditions): %.1f\n", mean(mur_ranking$mur_persons)))
 cat("\n")
@@ -288,7 +307,7 @@ cat("   cause of death than as the underlying cause.\n\n")
 cat("2. 'Hidden deaths' = multiple mentions - underlying deaths.\n")
 cat("   These represent deaths where the condition contributed but was\n")
 cat("   not selected as the underlying cause.\n\n")
-cat("3. Data source: ABS Cube 10, Causes of Death 2023.\n")
+cat("3. Data source: ABS Cube 10, Causes of Death 2024.\n")
 cat(sprintf("4. Conditions with < %d underlying deaths excluded for stability.\n", MIN_DEATHS))
 cat("5. Sex ratio > 1 indicates higher relative hidden burden in males.\n")
 
@@ -325,7 +344,7 @@ p <- ggplot(top30, aes(x = mur_persons,
                       "Minimum ", MIN_DEATHS, " underlying deaths"),
     x = "Ratio (multiple / underlying cause)",
     y = NULL,
-    caption = "Source: ABS Causes of Death 2023, Cube 10 (multiple causes)"
+    caption = "Source: ABS Causes of Death 2024, Cube 10 (multiple causes)"
   ) +
   theme_minimal(base_size = 13) +
   theme(
@@ -373,7 +392,7 @@ if (nrow(top20_sex) > 0) {
       x = "MUR",
       y = NULL,
       colour = "Sex",
-      caption = "Source: ABS Causes of Death 2023, Cube 10"
+      caption = "Source: ABS Causes of Death 2024, Cube 10"
     ) +
     theme_minimal(base_size = 13) +
     theme(

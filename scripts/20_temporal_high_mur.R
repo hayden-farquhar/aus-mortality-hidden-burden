@@ -281,7 +281,7 @@ if (n_increasing > n_decreasing) {
 }
 
 cat("NOTES:\n\n")
-cat("1. MUR data: ABS Cube 10 (2023, multiple causes of death).\n")
+cat("1. MUR data: ABS Cube 10 (2024, multiple causes of death).\n")
 cat("2. Temporal data: ABS Cube 14 (year of occurrence, underlying cause\n")
 cat("   only, 2014-2024). Death counts are raw (not age-standardised).\n")
 cat("3. Conditions selected: top 15 by MUR with >= 50 underlying deaths\n")
@@ -412,7 +412,7 @@ p_d <- ggplot(trend_results,
     title = "D. MUR vs Mortality Trend Direction",
     subtitle = "Each point is a high-MUR condition",
     x = "% change in underlying deaths (first to last year)",
-    y = "MUR (2023)",
+    y = "MUR (2024)",
     colour = "Trend"
   ) +
   theme_minimal(base_size = 13) +
@@ -428,7 +428,7 @@ p_combined <- (p_a | p_b) / (p_c | p_d) +
   plot_annotation(
     title = "Temporal Trends in Underlying Cause Deaths for High-MUR Conditions",
     subtitle = "Conditions with the greatest 'hidden' mortality burden: are they becoming more or less visible?",
-    caption = "Sources: ABS Causes of Death 2023 Cube 10 (MUR), ABS Cube 14 (temporal, 2014-2024)",
+    caption = "Sources: ABS Causes of Death 2024 Cube 10 (MUR), ABS Cube 14 (temporal, 2014-2024)",
     theme = theme(
       plot.title = element_text(face = "bold", size = 16),
       plot.subtitle = element_text(size = 12, colour = "grey40"),

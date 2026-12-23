@@ -107,40 +107,41 @@ cube14_path <- "../Confirmatory exploration/Data from sources/1A ABS Causes of D
 # Read Table 14.10 to get deaths by age group
 t14_10 <- read_excel(cube14_path, sheet = "Table 14.10", col_names = FALSE, skip = 4)
 
-# Extract the 2023 column (most recent complete year)
-# Structure: Age groups as rows, years as columns
-# Find the "All causes" row for each age group
+# Extract the 2024 column, matching the reference year of the Cube 10 data.
+# Table 14.10 has one "All causes" row for all persons, then one per age group.
+# This table is descriptive only: it is printed below and is not used in the
+# regression or in the indirect adjustment.
+t14_header <- which(t14_10[[1]] == "Cause of death and ICD-10 code")[1]
+col_2024 <- which(as.character(unlist(t14_10[t14_header, ])) == "2024")
+all_causes <- as.numeric(t14_10[[col_2024]][which(t14_10[[1]] == "All causes")])
 
-# Parse the age distribution from Table 14.10
-# Row structure: header, All persons, Under 1 year, 1-14 years, etc.
-
-age_deaths_2023 <- tibble(
+age_deaths_2024 <- tibble(
   age_group = c("0", "1-14", "15-24", "25-34", "35-44", "45-54",
                 "55-64", "65-74", "75-84", "85-94", "95+"),
-  # These are approximate from the "All causes" rows in Table 14.10 for 2023
-  # Reading from the table: row 7 (total), row 12 (under 1), etc.
-  deaths_2023 = c(943, 460, 1574, 2410, 4090, 8145,
-                  16161, 28594, 49696, 56152, 14996)
+  deaths_2024 = all_causes[-1]
 )
+# Age groups can fall slightly short of the total where age was not stated
+stopifnot(length(all_causes) == 12,
+          abs(sum(age_deaths_2024$deaths_2024) - all_causes[1]) < 10)
 
 # Calculate age distribution
-total_deaths <- sum(age_deaths_2023$deaths_2023)
-age_deaths_2023 <- age_deaths_2023 %>%
+total_deaths <- sum(age_deaths_2024$deaths_2024)
+age_deaths_2024 <- age_deaths_2024 %>%
   mutate(
-    prop = deaths_2023 / total_deaths,
+    prop = deaths_2024 / total_deaths,
     age_midpoint = c(0, 7.5, 20, 30, 40, 50, 60, 70, 80, 90, 97.5)
   )
 
-cat("Overall age distribution of deaths (2023):\n")
-print(age_deaths_2023, n = 12)
+cat("Overall age distribution of deaths (2024):\n")
+print(age_deaths_2024, n = 12)
 
 # Calculate overall median age at death
 # Using cumulative distribution
-age_deaths_2023 <- age_deaths_2023 %>%
+age_deaths_2024 <- age_deaths_2024 %>%
   arrange(age_midpoint) %>%
   mutate(cum_prop = cumsum(prop))
 
-median_age_overall <- age_deaths_2023 %>%
+median_age_overall <- age_deaths_2024 %>%
   filter(cum_prop >= 0.5) %>%
   slice(1) %>%
   pull(age_midpoint)
@@ -428,7 +429,7 @@ p1 <- ggplot(mur_for_regression, aes(x = expected_mur, y = mur_persons)) +
     subtitle = "Points above the line have high MUR beyond what age explains",
     x = "Expected MUR (from median age at death)",
     y = "Observed MUR",
-    caption = "Dashed line: Observed = Expected. Data: ABS Causes of Death 2023"
+    caption = "Dashed line: Observed = Expected. Data: ABS Causes of Death 2024"
   ) +
   theme_minimal() +
   theme(
@@ -449,7 +450,7 @@ p2 <- ggplot(mur_for_regression, aes(x = adjusted_median_age, y = log_mur)) +
                        r_squared, r_squared * 100),
     x = "Estimated Median Age at Death",
     y = "log(MUR)",
-    caption = "Blue line: Linear regression. Data: ABS Causes of Death 2023"
+    caption = "Blue line: Linear regression. Data: ABS Causes of Death 2024"
   ) +
   theme_minimal() +
   theme(

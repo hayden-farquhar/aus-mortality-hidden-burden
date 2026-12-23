@@ -2,10 +2,14 @@
 FULL MUR RANKING — SUPPLEMENTARY TABLE SUMMARY
 ============================================================
 
-Date: 2026-02-08 13:12
+Date: 2026-12-24 10:10
 Total rankable conditions: 663
 Minimum underlying deaths threshold: 10
 Conditions with MUR > 10: 71
+Conditions by ratio band (unrounded ratio):
+  > 10       71 (10.7%)
+  2.0 to 10  314 (47.4%)
+  < 2.0      278 (41.9%)
 Median MUR (all conditions): 2.5
 Mean MUR (all conditions): 6.6
 
@@ -209,6 +213,6 @@ NOTES
    These represent deaths where the condition contributed but was
    not selected as the underlying cause.
 
-3. Data source: ABS Cube 10, Causes of Death 2023.
+3. Data source: ABS Cube 10, Causes of Death 2024.
 4. Conditions with < 10 underlying deaths excluded for stability.
 5. Sex ratio > 1 indicates higher relative hidden burden in males.
